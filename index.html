@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Editor Setup &amp; Team Playbook — Complete Beginner Hinglish Guide</title>
+  <style>
+    :root {
+      --bg-deep: #18171D;
+      --bg-mid: #201F26;
+      --bg-center: #2B2A32;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-strong: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #F5F5F7;
+      --muted: #B0AFBF;
+      --gold: #FFE84D;
+      --gold-soft: rgba(255, 232, 77, 0.14);
+      --warn: #FF6B6B;
+      --warn-soft: rgba(255, 107, 107, 0.14);
+      --mint: #34D399;
+      --mint-soft: rgba(52, 211, 153, 0.14);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(43, 42, 50, 0.96) 0%, rgba(32, 31, 38, 0.88) 45%, rgba(24, 23, 29, 1) 100%);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 34px 34px;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1440px;
+      margin: 0 auto;
+      gap: 26px;
+      padding: 24px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      height: calc(100vh - 48px);
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand { padding: 6px 8px 14px; border-bottom: 1px solid var(--border); }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 232, 77, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.25; }
+    .brand p { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-list a:hover, .nav-list a.active {
+      color: var(--text);
+      background: var(--glass-strong);
+      border-color: var(--border);
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      min-width: 22px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      font-size: 12.2px;
+      color: #D1FAE5;
+    }
+
+    /* Main */
+    .main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+    .hero, .section {
+      background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero { border-color: var(--border-strong); padding: 32px; }
+
+    .hero-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    .tag.gold { border-color: rgba(255,232,77,0.35); background: var(--gold-soft); color: var(--gold); }
+    .tag.mint { border-color: rgba(52,211,153,0.35); background: var(--mint-soft); color: var(--mint); }
+    .tag.warn { border-color: rgba(255,107,107,0.35); background: var(--warn-soft); color: var(--warn); }
+    .tag.blue { border-color: rgba(96,165,250,0.35); background: var(--blue-soft); color: var(--blue); }
+
+    .hero h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .hero h2 .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .hero p.lead { font-size: 15.8px; color: #DFDEE8; max-width: 880px; }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title-wrap { display: flex; align-items: center; gap: 12px; }
+    .sec-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bg-deep);
+      background: var(--gold);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .sec-head h3 { font-size: 22px; font-weight: 800; }
+    .sec-sub { font-size: 14.5px; color: #CFCEDB; margin-bottom: 18px; }
+
+    /* Visual Board Frame */
+    .board-frame {
+      margin: 18px 0;
+      background: #111016;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .board-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .board-frame img:hover { transform: scale(1.008); }
+    .board-cap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.035);
+      border-top: 1px solid var(--border);
+      font-size: 12.8px;
+      color: var(--muted);
+    }
+
+    /* Beginner Step Cards */
+    .step-list { display: flex; flex-direction: column; gap: 16px; }
+    .step-card {
+      background: rgba(14, 13, 19, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 232, 77, 0.4);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-body h4 { font-size: 17px; font-weight: 800; margin-bottom: 6px; color: #FFFFFF; }
+    .step-body p { font-size: 14.3px; color: #D8D7E4; margin-bottom: 8px; }
+    .step-body ul, .step-body ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: #D8D7E4;
+    }
+
+    .kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-bottom-width: 2px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      color: var(--gold);
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: rgba(14, 13, 19, 0.56);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
+    .card p, .card li { font-size: 13.9px; color: #D5D4E1; }
+    .card ul, .card ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+    .do-card { border-color: rgba(52,211,153,0.35); background: linear-gradient(165deg, rgba(52,211,153,0.09), rgba(14,13,19,0.62)); }
+    .do-card h4 { color: var(--mint); }
+    .dont-card { border-color: rgba(255,107,107,0.35); background: linear-gradient(165deg, rgba(255,107,107,0.09), rgba(14,13,19,0.62)); }
+    .dont-card h4 { color: var(--warn); }
+
+    /* Code blocks */
+    .code-wrap {
+      background: #0F0E13;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.045);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--bg-deep);
+      font-weight: 700;
+      background: var(--gold);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .copy-btn.copied { background: var(--mint); color: #052E16; }
+
+    pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.6px;
+      line-height: 1.55;
+      color: #EAE9F2;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 12.3px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--gold);
+    }
+
+    /* Callouts & Details */
+    .callout {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      border-left: 4px solid var(--gold);
+      background: rgba(255, 232, 77, 0.08);
+      font-size: 14px;
+      color: #ECEBF4;
+    }
+    .callout.warn { border-left-color: var(--warn); background: rgba(255, 107, 107, 0.09); }
+    .callout.mint { border-left-color: var(--mint); background: rgba(52, 211, 153, 0.09); }
+    .callout.blue { border-left-color: var(--blue); background: rgba(96, 165, 250, 0.09); }
+
+    details.pro-box {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    details.pro-box summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      user-select: none;
+    }
+    details.pro-box[open] summary { margin-bottom: 10px; }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 22px;
+      border-left: 2px solid rgba(255, 232, 77, 0.28);
+    }
+    .tl-item {
+      position: relative;
+      background: rgba(14, 13, 19, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 232, 77, 0.7);
+    }
+    .tl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+
+    /* Skills filter */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .search-box {
+      flex: 1 1 220px;
+      background: #0F0E13;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--gold); }
+    .filter-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .skill-card {
+      background: rgba(12, 11, 16, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .skill-card.hidden { display: none; }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .skill-name { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--gold); }
+    .skill-src { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 999px; }
+    .skill-desc { font-size: 12.8px; color: #CCCBD7; }
+
+    /* Checklist */
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(12, 11, 16, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .chk-item.done { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.09); }
+    .chk-item input { margin-top: 4px; accent-color: var(--mint); transform: scale(1.15); }
+    .chk-item span { font-size: 13.5px; color: #E2E1EC; }
+    .progress-bar-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .progress-track { flex: 1; height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--mint)); transition: width 0.25s ease; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 14, 0.92);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 14px; border: 1px solid var(--border-strong); box-shadow: 0 25px 70px rgba(0,0,0,0.8); }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; height: auto; }
+      .step-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-pill">AI EDITOR • BEGINNER KIT</div>
+        <h1>Zero-to-Pro AI Video Editor</h1>
+        <p>Bilkul asaan Hinglish step-by-step guide — computer beginner friend ke liye banaya gaya.</p>
+      </div>
+
+      <ul class="nav-list" id="navList">
+        <li><a href="#view-board"><span class="nav-num">01</span> Visual View Board</a></li>
+        <li><a href="#zero-setup"><span class="nav-num">02</span> Step-by-Step Setup (Desktop to Edit)</a></li>
+        <li><a href="#install-skills"><span class="nav-num">03</span> AI ko 6 Skills Kaise Sikhaayein</a></li>
+        <li><a href="#first-video"><span class="nav-num">04</span> Pehli Video Edit Karna Seekho</a></li>
+        <li><a href="#safe-zones"><span class="nav-num">05</span> Reels Style &amp; Safe Zones Photo</a></li>
+        <li><a href="#dos-donts"><span class="nav-num">06</span> DOs vs DON'Ts Board</a></li>
+        <li><a href="#our-journey"><span class="nav-num">07</span> Humne Ab Tak Kya Kiya</a></li>
+        <li><a href="#skills-explorer"><span class="nav-num">08</span> All 35 Skills List</a></li>
+        <li><a href="#team-qa"><span class="nav-num">09</span> Team Playbook &amp; Checklist</a></li>
+      </ul>
+
+      <div class="sidebar-foot">
+        <strong>Tip:</strong> Kisi bhi photo par click karoge toh wo badi (full screen) khul jayegi!
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- 01: VIEW BOARD & HERO -->
+      <section class="hero" id="view-board">
+        <div class="hero-top">
+          <span class="tag gold">No Computer Degree Needed</span>
+          <span class="tag mint">4 Visual Boards Included</span>
+          <span class="tag blue">Simple Hinglish Steps</span>
+          <span class="tag warn">Copy-Paste Prompts</span>
+        </div>
+        <h2>Apna Khud Ka <span class="serif-accent">Personal AI Video Editor</span> Banao — Bilkul Aasaan Bhasha Mein</h2>
+        <p class="lead">
+          Agar tumhe computer ka zyada knowledge nahi hai, tab bhi koi tension nahi hai! Is page ko bas upar se niche padho aur images dekhte jao. Tum 10 minute mein apne Desktop par <strong>AI Editor</strong> bana loge jo tumhari kacchi video (raw clip) se atke hue words (fumbles) kat ke, captions lagake, aur sound mix karke ready Instagram Reel bana dega — aur phir tum aur tumhara dost milke clients ke liye ek <strong>Video Editing Team</strong> chala sakte ho.
+        </p>
+
+        <div class="board-frame">
+          <img src="images/01_complete_workflow_board.svg" alt="Complete AI Video Editor Workflow View Board" onclick="openLightbox(this.src)" />
+          <div class="board-cap">
+            <span><strong>VIEW BOARD 1:</strong> Shuru se lekar Final Reel export hone tak ka poora 6-Step Workflow (Click to Zoom)</span>
+            <span class="tag gold">6 Steps Total</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: BEGINNER STEP BY STEP SETUP -->
+      <section class="section" id="zero-setup">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">02</span>
+            <h3>Bilkul Shuru Se Setup (Desktop Screen se Antigravity Tak)</h3>
+          </div>
+          <span class="tag mint">Mouse-Click Guide</span>
+        </div>
+        <p class="sec-sub">
+          Ekdum seedhe steps follow karo — ek bhi step skip mat karna:
+        </p>
+
+        <div class="board-frame">
+          <img src="images/02_3_step_setup_guide.svg" alt="How to start in 3 simple steps visual guide" onclick="openLightbox(this.src)" />
+          <div class="board-cap">
+            <span><strong>VIEW BOARD 2:</strong> Desktop par "AI Editor" folder banana &rarr; Antigravity mein kholna &rarr; Skills paste karna</span>
+            <span class="tag blue">Click Image to Zoom</span>
+          </div>
+        </div>
+
+        <div class="step-list">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h4>Desktop Screen par "AI Editor" Folder Banao</h4>
+              <ol>
+                <li>Apne Windows laptop/PC ko on karo aur <strong>Desktop screen</strong> par aa jao (jahan saare icons dikhte hain).</li>
+                <li>Desktop ke kisi bhi khali hisse par mouse ka <strong>Right Button (Right-Click)</strong> dabao.</li>
+                <li>Ek chhota menu khulega — usmein <strong>New</strong> par mouse le jao, aur phir <strong>Folder</strong> par click kar do.</li>
+                <li>Naya folder ban jayega. Uspe keyboard se type karo: <code class="inline">AI Editor</code> aur <span class="kbd">Enter</span> daba do.</li>
+                <li>Ab is <code class="inline">AI Editor</code> folder par <strong>Double-Click</strong> karke uske andar jao, aur isi tarah andar <strong>2 chhote folders</strong> aur banao:
+                  <br/>• Pehle folder ka naam rakho: <code class="inline">sources</code> <em>(Ismein humesha apni original kacchi video aur photos rakhenge)</em>
+                  <br/>• Doosre folder ka naam rakho: <code class="inline">output</code> <em>(Ismein AI final edited video banake save karega)</em>
+                </li>
+              </ol>
+              <div class="callout warn">
+                <strong>Dhyan Rakho:</strong> <code class="inline">sources</code> folder mein rakhi video kabhi delete ya rename mat karo jab editing chal rahi ho — wahi tumhara safe backup hai!
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h4>Computer mein 3 Zaroori Free Tools Install Karo (Sirf Ek Baar)</h4>
+              <p>Video cut karne, sunne aur render karne ke liye PC mein yeh 3 cheezein honi zaroori hain (warna AI bolega "tool missing hai"):</p>
+              <ul>
+                <li><strong>1. Antigravity App:</strong> Yeh tumhara main AI Editor app hai — isse install karke sign-in kar lo.</li>
+                <li><strong>2. Node.js, Python 3.12 aur FFmpeg (1 Click/Paste Setup):</strong>
+                  Keyboard par Windows button (<span class="kbd">Win</span>) dabao &rarr; type karo <code class="inline">PowerShell</code> &rarr; khule toh niche wala box copy karke Right-Click se paste karo aur <span class="kbd">Enter</span> daba do:
+                </li>
+              </ul>
+              <div class="code-wrap">
+                <div class="code-bar"><span>PowerShell mein paste karo (Node.js + Python + FFmpeg install karne ke liye)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+                <pre>winget install OpenJS.NodeJS.LTS ; winget install Python.Python.3.12 ; winget install Gyan.FFmpeg</pre>
+              </div>
+              <p style="font-size:13px;color:var(--muted);"><em>(Install khatam hone ke baad PowerShell band karke ek baar PC restart kar lena best rehta hai taaki saare tools active ho jayein.)</em></p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h4>Antigravity Kholo aur Apna "AI Editor" Folder Select Karo</h4>
+              <ol>
+                <li>Desktop ya Start Menu se <strong>Antigravity</strong> app open karo.</li>
+                <li>Screen par <strong>Open Folder</strong> button dikhega (ya upar left corner mein <strong>File &rarr; Open Folder</strong> click karo).</li>
+                <li>Popup window mein left side se <strong>Desktop</strong> choose karo.</li>
+                <li>Apne banaye hue <code class="inline">AI Editor</code> folder par ek baar click karo, aur niche <strong>Select Folder</strong> button daba do.</li>
+                <li>Ab Antigravity tumhare <code class="inline">AI Editor</code> folder se connect ho gaya hai! Right side ya chat panel mein tum AI se seedha baat kar sakte ho.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: INSTALL SKILLS -->
+      <section class="section" id="install-skills">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">03</span>
+            <h3>AI ko Super-Smart Banane ke 6 Skills Kaise Install Karein</h3>
+          </div>
+          <span class="tag gold">35 Skills in 1 Message</span>
+        </div>
+        <p class="sec-sub">
+          Default AI ko video editing ke pro tricks nahi aate. Jab hum use <strong>Skills</strong> dete hain (jaise Whisper transcription, silence cutting, 406 motion cards, voice effects, sound effects), tab wo ek pro editor banta hai. Friend ko bas niche wala message copy karke Antigravity ke chat box mein paste karna hai!
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-bar"><span>STEP 4 — Antigravity Chat Box mein yeh copy-paste karke Send daba do!</span><button class="copy-btn" onclick="copyCode(this)">Copy All 6 Links + Prompt</button></div>
+          <pre>https://github.com/SYSTRAN/faster-whisper
+https://github.com/browser-use/video-use
+https://github.com/nateherkai/herk-edit-kit
+https://github.com/heygen-com/hyperframes
+https://github.com/Vibha-Ramprakash/claude-video-effects
+https://github.com/Leonxlnx/earshot
+
+Install these as skills inside this workspace's `.agents/skills/` folder cleanly, wrap `faster-whisper` with a SKILL.md, avoid duplicate conflicts, and verify every SKILL.md.</pre>
+        </div>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="card">
+            <h4>1. faster-whisper</h4>
+            <p>Tumhari Hindi + English (Hinglish) awaaz ko sun ke exact word-by-word time ke saath likh deta hai.</p>
+          </div>
+          <div class="card">
+            <h4>2. video-use</h4>
+            <p>Audio aur silence sun ke samajhta hai ki kahan cut lagana hai aur kahan pause chhodna hai.</p>
+          </div>
+          <div class="card">
+            <h4>3. herk-edit-kit</h4>
+            <p>406 ready motion-graphics cards + <code class="inline">cut-silences</code> &amp; <code class="inline">cut-mistakes</code> (fumbles hatane ke liye).</p>
+          </div>
+          <div class="card">
+            <h4>4. hyperframes</h4>
+            <p>Smooth animations, text overlays, cursor highlights, aur crisp HTML-to-video effects banata hai.</p>
+          </div>
+          <div class="card">
+            <h4>5. claude-video-effects</h4>
+            <p>Face track karke sir ke piche text, spotlight, orbit aur liquid glass graph jaise 56 effects lagata hai.</p>
+          </div>
+          <div class="card">
+            <h4>6. earshot</h4>
+            <p>Whoosh, pop, click aur natural cinematic sound effects (SFX) &amp; background mix balance karta hai.</p>
+          </div>
+        </div>
+
+        <details class="pro-box">
+          <summary>Advanced Option: Agar Friend Chahe Toh Included 1-Click Script (`install-skills.ps1`) Se Bhi Install Kar Sakta Hai</summary>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:8px;">Is kit folder mein <code class="inline">install-skills.ps1</code> bhi rakha hai. PowerShell mein AI Editor folder ke andar jaake yeh run karne se bina AI chat ke bhi sab download &amp; setup ho jaata hai:</p>
+          <div class="code-wrap">
+            <div class="code-bar"><span>PowerShell 1-Click Installer Command</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre>.\install-skills.ps1 -Workspace "$env:USERPROFILE\Desktop\AI Editor"</pre>
+          </div>
+        </details>
+      </section>
+
+      <!-- 04: EDIT YOUR FIRST VIDEO -->
+      <section class="section" id="first-video">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">04</span>
+            <h3>Pehli Video Edit Karna Seekho (Step 5 &amp; Step 6)</h3>
+          </div>
+          <span class="tag mint">Ready to Edit</span>
+        </div>
+
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h4>Apni Video &amp; Photos ko <code class="inline">sources</code> Folder mein Daalo</h4>
+              <ul>
+                <li>Phone se record ki hui videos (e.g. <code class="inline">clip1.mp4</code>, <code class="inline">clip2.mp4</code>) aur koi screenshot/photo jo dikhani hai, unko copy karke <code class="inline">Desktop\AI Editor\sources\</code> ke andar paste kar do.</li>
+                <li>Is kit ke saath aayi file <code class="inline">STYLE_GUIDE_TEMPLATE.md</code> ko copy karke <code class="inline">Desktop\AI Editor\STYLE_GUIDE.md</code> naam se save kar lo (isse AI ko pata rahega ki dark premium theme, glowing captions aur Instagram safe zones kaise rakhne hain).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">05</div>
+            <div class="step-body">
+              <h4>Antigravity Chat mein Niche Wala "Master Edit Message" Copy-Paste Karo</h4>
+              <p>Bas yeh message bhej do aur AI ko kaam karne do — wo khud sochega, cut karega, captions lagayega, render karega aur check karega:</p>
+              <div class="code-wrap">
+                <div class="code-bar"><span>Copy-Paste Prompt for Editing Any Video (`MASTER_EDITOR_PROMPT.txt`)</span><button class="copy-btn" onclick="copyCode(this)">Copy Master Prompt</button></div>
+                <pre>Act as my AI Video Editor inside this workspace. Preserve all original source files in `sources/` untouched and save the finished export inside `output/`.
+
+1. Review &amp; Transcribe First
+- Watch and listen to every clip in `sources/` and generate word-level transcripts (preserving Hinglish / Hindi-English switching, technical terms, and exact numbers).
+- Review any supplied screenshots/assets and read my `STYLE_GUIDE.md` before editing.
+
+2. Smooth Out My Fumbles (Highest Priority)
+- When I stumble, restart a sentence, and say the clean take, keep the clean take — AND preserve any detail that was in the first take if missing from the retake.
+- Shorten awkward gaps with natural breathing room and short audio fades so there are no clicks. Keep dramatic/emphasis pauses natural; do NOT apply one blind silence threshold everywhere.
+
+3. Visuals, Safe Zones &amp; Hinglish Captions
+- Pre-normalize raw phone/CapCut clips to clean 30fps CFR All-I (`-fps_mode cfr -r 30 -g 1 -bf 0`) before rendering so frames never glitch.
+- Respect Instagram Reels 9:16 safe zones (`top: 220`, `bottom: 420`, `left: 60`, `right: 140`).
+- Generate background-free 2-5 word Hinglish captions synced AFTER all cuts (`#FFE84D` gold punch, `#FF6B6B` warning, `#34D399` win).
+
+4. Render, Master &amp; Verify by Playing
+- Render in safe ~500-frame chunks (`--concurrency=1 --timeout=180000`), merge, and normalize audio to `-14.0 LUFS` (peak `<= -1.5 dBTP`).
+- Save final video to `output/Final_Reel_1080p.mp4` and actually play/verify it start-to-finish to confirm captions match what viewers hear.</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">06</div>
+            <div class="step-body">
+              <h4>Final Video Dekho aur Check Karo!</h4>
+              <p>Jab AI bole <strong>Done</strong>, tab apne <code class="inline">Desktop\AI Editor\output\</code> folder mein jao aur video double-click karke poora dekho:</p>
+              <ul>
+                <li>Agar kahin lage ki koi caption 1 second aage-piche hai, bas AI ko seedha bolo: <em>"0:45 par caption thoda late aa raha hai, speech ke saath exact sync kar do aur re-render karo."</em></li>
+                <li>AI sirf utna part fix karke dubara export de dega!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05: SAFE ZONES & STYLE -->
+      <section class="section" id="safe-zones">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">05</span>
+            <h3>Instagram Reels Look, Colors &amp; Safe Zones Guide</h3>
+          </div>
+          <span class="tag gold">Pro Visual Formula</span>
+        </div>
+        <p class="sec-sub">
+          Bahut log accha edit banate hain lekin Instagram par upload karte hi Like button aur niche ka caption sab kuch dhak deta hai! Yeh photo dekh ke samjho ki humne apni Style Guide mein har pixel kaise lock kiya hai:
+        </p>
+
+        <div class="board-frame">
+          <img src="images/03_safe_zones_style_guide.svg" alt="Reels Visual Style and Safe Zones Guide" onclick="openLightbox(this.src)" />
+          <div class="board-cap">
+            <span><strong>VIEW BOARD 3:</strong> Red areas Instagram UI ke liye khali chhodne hain; green center zone mein content + glowing captions rakho</span>
+            <span class="tag mint">-14.0 LUFS Audio</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Simple Hindi Explanation (Photo Dekh Kar)</h4>
+            <ul>
+              <li><strong>Upar <code class="inline">220px</code> &amp; Niche <code class="inline">420px</code> Khali:</strong> Upar phone ka time/camera aur niche Reels ka username + song bar aata hai.</li>
+              <li><strong>Right Side <code class="inline">140px</code> Khali:</strong> Wahan Like, Comment, Share icons hote hain — wahan koi chart ya text nahi rakhna.</li>
+              <li><strong>Captions Peeche No Box:</strong> Kaale dabbe (black pill boxes) saste lagte hain. Seedha glow wale 2-5 words rakho: normal white, important word <strong style="color:var(--gold)">Gold (#FFE84D)</strong>, galti/loss word <strong style="color:var(--warn)">Red (#FF6B6B)</strong>, aur jeet/profit word <strong style="color:var(--mint)">Green (#34D399)</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Sound &amp; Aesthetic Rules</h4>
+            <ul>
+              <li><strong>Dark Obsidian Canvas:</strong> Pure kala (#000) nahi, halka smoky charcoal (<code class="inline">#18171D</code> to <code class="inline">#2B2A32</code>) + halka dot-grid pattern — bilkul luxury SaaS/trading look deta hai.</li>
+              <li><strong>Awaaz Natural (1.0x Speed):</strong> Awaaz ko tez 1.2x mat karo, normal natural speed rakho aur bas atke hue words hatao.</li>
+              <li><strong>Sound Effects Kam &amp; Classy:</strong> Sirf important moment par subtle <code class="inline">whoosh</code>, <code class="inline">click</code>, ya <code class="inline">success spark</code>, aur loudness <code class="inline">-14.0 LUFS</code> par balance.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06: DOS AND DONTS -->
+      <section class="section" id="dos-donts">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">06</span>
+            <h3>Kya Karna Hai (DOs) vs Kya Bilkul Nahi Karna Hai (DON'Ts)</h3>
+          </div>
+          <span class="tag warn">Real Mistakes se Seekha Hua</span>
+        </div>
+        <p class="sec-sub">
+          Humne jab asli videos edit aur render ki, tab kai errors aaye the (jaise video crash hona, captions 4 second piche ho jaana, Mac ke junk folders aana). Yeh sab unhi real lessons par based hai:
+        </p>
+
+        <div class="board-frame">
+          <img src="images/04_dos_vs_donts_board.svg" alt="AI Video Editor DOs vs DON'Ts Cheat Sheet" onclick="openLightbox(this.src)" />
+          <div class="board-cap">
+            <span><strong>VIEW BOARD 4:</strong> Har edit se pehle yeh Green vs Red board yaad rakho (Click to Zoom)</span>
+            <span class="tag warn">Zero-Mistake Rules</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card do-card">
+            <h4>DO #1 — Pehle Suno, Phir Fumble Cut Karo</h4>
+            <p>AI ko bolo pehle audio sun ke samjhe. Agar tumne galti karke dubara sentence bola, lekin pehle take mein koi zaroori baat thi jo retake mein chhut gayi, toh wo zaroori baat bachani hai.</p>
+          </div>
+          <div class="card dont-card">
+            <h4>DON'T #1 — Blind Silence-Cutter Mat Chalao</h4>
+            <p>Poore video mein "har 0.3 second ki chuppi kaat do" wala tool mat chalao — warna bolne ka natural feel aur dramatic pauses mar jaate hain, video robot jaisa lagta hai.</p>
+          </div>
+
+          <div class="card do-card">
+            <h4>DO #2 — Final Video Khud Play Karke Suno</h4>
+            <p>Sirf computer ke "Render Successful" bolne par mat bharosa karo. Video khud chalake check karo ki jo bola gaya hai, wahi caption sahi time par dikh raha hai ya nahi.</p>
+          </div>
+          <div class="card dont-card">
+            <h4>DON'T #2 — Horizontal 16:9 Jabardasti Mat Banao</h4>
+            <p>Agar tumne video phone se seedhi (vertical 9:16 Reels) banayi hai, toh output bhi vertical (<code class="inline">1080×1920</code>) hi rakho taaki photo cut ya stretch na ho.</p>
+          </div>
+
+          <div class="card do-card">
+            <h4>DO #3 — Mac ke <code class="inline">__MACOSX</code> Folders Ignore/Delete Karo</h4>
+            <p>Agar koi asset pack Mac laptop se ZIP hokar aaye, toh usmein <code class="inline">__MACOSX</code> aur <code class="inline">._file</code> naam ke nakli folders hote hain — unhe ignore karo, asli files main folder mein hoti hain.</p>
+          </div>
+          <div class="card dont-card">
+            <h4>DON'T #3 — <code class="inline">sources/</code> Folder Mein Editing Mat Karo</h4>
+            <p>Kabhi bhi original raw videos par direct overwrite mat karo. Humesha copy/render karke alag <code class="inline">output/</code> folder mein final file nikalo.</p>
+          </div>
+        </div>
+
+        <details class="pro-box">
+          <summary>Pro Technical Rules (Jab Video Render Crash Ho Ya Caption Lag Aaye — AI Ko Dikhane Ke Liye)</summary>
+          <ul style="padding-left:18px;font-size:13.4px;color:#D5D4E1;display:flex;flex-direction:column;gap:6px;">
+            <li><strong>All-I CFR Conversion Mandatory:</strong> Phone/CapCut clips mein VFR ya H.264/HEVC B-frames hote hain jo Remotion <code class="inline">&lt;OffthreadVideo&gt;</code> ko crash kar dete hain (<code class="inline">No frame found at position</code>). Isliye pehle FFmpeg se <code class="inline">-fps_mode cfr -r 30 -g 1 -bf 0</code> mein convert karna zaroori hai.</li>
+            <li><strong>Small Chunk Render:</strong> Lambi 3-4 min video ko ek saath render karne par Chrome crash hota hai (<code class="inline">Target closed</code> / <code class="inline">delayRender timeout</code>). Isliye <code class="inline">~500 frames</code> ke chhote parts mein <code class="inline">--concurrency=1 --timeout=180000</code> ke saath render karke <code class="inline">ffmpeg concat</code> karo.</li>
+            <li><strong>Heavy CSS Blur Avoid Karo:</strong> Har frame par heavy <code class="inline">backdrop-filter: blur(16px)</code> lagane se Chrome slow hokar timeout deta hai; fast linear-gradient glass + SVG dot-grid use karo.</li>
+            <li><strong>Bundled FFmpeg Limitation:</strong> Remotion ka bundled FFmpeg <code class="inline">crop</code>, <code class="inline">eq</code>, <code class="inline">pad</code>, <code class="inline">fps</code>, <code class="inline">afade</code>, <code class="inline">overlay</code> omit karta hai — system par full FFmpeg install rakhna best hai.</li>
+            <li><strong>PowerShell 5.1 Tips:</strong> Windows PowerShell 5.1 mein <code class="inline">&amp;&amp;</code> nahi chalta (use <code class="inline">;</code>), aur bade GitHub ZIPs ke liye <code class="inline">Invoke-WebRequest</code> hang hota hai — hamesha <code class="inline">curl.exe -fL</code> use karo.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- 07: OUR JOURNEY -->
+      <section class="section" id="our-journey">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">07</span>
+            <h3>Humne Ab Tak Saath Mein Kya-Kya Kiya (Asli Proof Timeline)</h3>
+          </div>
+          <span class="tag mint">Real Production Tested</span>
+        </div>
+        <p class="sec-sub">Tumhare friend ko dikhane ke liye ki yeh system sirf baatein nahi karta, humne milke asli videos par kya build aur test kiya hai:</p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head"><h4>1. Tools Check &amp; Reference Reels Breakdown</h4><span class="tag blue">Start</span></div>
+            <p>Sabse pehle workspace ke tools verify kiye, tumhare bheje hue reference Reels aur photo-split style ko study kiya, aur Instagram par profile visits badhane ke liye SEO captions + hashtags design kiye.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>2. Signature Style Guide &amp; Assets Kit Lock</h4><span class="tag gold">Branding</span></div>
+            <p><code class="inline">.ai-reel-editor</code> ke andar <code class="inline">STYLE_GUIDE.md</code>, sound effects (<code class="inline">AI Video Edit - Assets</code>), aur Whisper models check kiye — aur Dark Obsidian + Liquid Glass + glowing background-free captions style lock kiya.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>3. 6 GitHub Repos se 35 Pro Skills Install Kiye</h4><span class="tag mint">35 OK</span></div>
+            <p><code class="inline">faster-whisper</code>, <code class="inline">video-use</code>, <code class="inline">herk-edit-kit</code>, <code class="inline">hyperframes</code>, <code class="inline">claude-video-effects</code>, aur <code class="inline">earshot</code> ko install kiya, duplicate conflicts hataye, aur saare 35 skills verify kiye.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>4. Asli 4-Clip CPI XAUUSD Reel Edit &amp; Sync Fix (<code class="inline">YouTube_Final_1080p.mp4</code>)</h4><span class="tag gold">3m 43s Flagship</span></div>
+            <p>4 alag raw clips (ForexFactory CPI calendar &rarr; Live MT5 XAUUSD execution &rarr; ICT Multi-Timeframe breakdown &rarr; Funded Trader Markets Phase 1 certificate) ko joda: <code class="inline">0.96s</code> opening stumble, <code class="inline">6.9s</code> trailing silence, <code class="inline">"uh"</code> filler aur CapCut outros hataye; <code class="inline">-14.1 LUFS</code> audio master kiya; aur video khud play karke Act 2 ke 4-second caption lag ko exact syllable par fix kiya!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08: ALL 35 SKILLS EXPLORER -->
+      <section class="section" id="skills-explorer">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">08</span>
+            <h3>Installed 35 Skills Directory (Search Karo)</h3>
+          </div>
+          <span class="tag blue">Full List</span>
+        </div>
+        <div class="filter-row">
+          <input type="text" class="search-box" id="skillSearch" placeholder="Search karo (e.g. cut, sound, whisper, captions, effects)..." oninput="filterSkills()" />
+          <button class="filter-btn active" onclick="setCat('all', this)">All (35)</button>
+          <button class="filter-btn" onclick="setCat('core', this)">Audio &amp; Core (4)</button>
+          <button class="filter-btn" onclick="setCat('editing', this)">Cutting &amp; Story (7)</button>
+          <button class="filter-btn" onclick="setCat('hyperframes', this)">Animations &amp; Text (16)</button>
+          <button class="filter-btn" onclick="setCat('effects', this)">VFX &amp; Cards (8)</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <div class="skill-card" data-cat="core"><div class="skill-top"><span class="skill-name">ai-reel-editor</span><span class="skill-src">Core</span></div><div class="skill-desc">Main Remotion reel builder, audio normalizer (-14 LUFS), aur video/audio QA scripts.</div></div>
+          <div class="skill-card" data-cat="core"><div class="skill-top"><span class="skill-name">faster-whisper</span><span class="skill-src">SYSTRAN</span></div><div class="skill-desc">Hinglish/English speech ko exact word timestamps mein convert karta hai (free offline).</div></div>
+          <div class="skill-card" data-cat="core"><div class="skill-top"><span class="skill-name">earshot</span><span class="skill-src">Leonxlnx</span></div><div class="skill-desc">Custom sound effects (whoosh, click, hit) code se banata aur check karta hai.</div></div>
+          <div class="skill-card" data-cat="core"><div class="skill-top"><span class="skill-name">real-sound</span><span class="skill-src">Leonxlnx</span></div><div class="skill-desc">Background music, foley, aur voice levels ko cleanly mix karta hai.</div></div>
+
+          <div class="skill-card" data-cat="editing"><div class="skill-top"><span class="skill-name">video-use</span><span class="skill-src">browser-use</span></div><div class="skill-desc">Audio sun ke cuts plan karta hai aur 3 baar khud check karta hai.</div></div>
+          <div class="skill-card" data-cat="editing"><div class="skill-top"><span class="skill-name">cut-silences</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Lambe khali gaps hatata hai lekin natural saans aur timing bachata hai.</div></div>
+          <div class="skill-card" data-cat="editing"><div class="skill-top"><span class="skill-name">cut-mistakes</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Galtiyan, retakes aur repeat bole hue lines clean take se badalta hai.</div></div>
+          <div class="skill-card" data-cat="editing"><div class="skill-top"><span class="skill-name">edit-video</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Poori talking-head editing ka main manager skill.</div></div>
+          <div class="skill-card" data-cat="editing"><div class="skill-top"><span class="skill-name">video-storytelling</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Hook, story flow aur audience ko end tak roke rakhne ka structure.</div></div>
+          <div class="skill-card" data-cat="editing"><div class="skill-top"><span class="skill-name">short-form-edit</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Reels &amp; Shorts pacing aur pehle 3 seconds ko hooky banana.</div></div>
+          <div class="skill-card" data-cat="editing"><div class="skill-top"><span class="skill-name">short-form-video</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Vertical short ads aur fast visual cards structure.</div></div>
+
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">hyperframes</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">HTML/CSS animations ko frame-accurate MP4 video mein render karta hai.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">hyperframes-cli</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Preview aur MP4 render karne ke CLI commands.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">hyperframes-registry</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Ready-made motion blocks aur components ka catalog.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">hyperframes-video-beats</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Bolte waqt sahi word par glass card ya overlay beat drop karna.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">captions-overlay</span><span class="skill-src">heygen-craft</span></div><div class="skill-desc">Synced glowing subtitles aur highlight styling.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">motion-doctrine</span><span class="skill-src">heygen-craft</span></div><div class="skill-desc">Smooth, premium easing aur cinematic movement rules.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">seam-craft</span><span class="skill-src">heygen-craft</span></div><div class="skill-desc">Do scenes ke beech ka cut bilkul invisible aur smooth banana.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">cut-the-curve</span><span class="skill-src">heygen-craft</span></div><div class="skill-desc">Animation speed aur pacing ko boring se snappy banana.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">oversized-cursor</span><span class="skill-src">heygen-craft</span></div><div class="skill-desc">Screen recording/trading demos par smooth bada mouse pointer &amp; click effect.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">changelog-video</span><span class="skill-src">heygen-craft</span></div><div class="skill-desc">App updates ya feature showcases ko clean cards mein dikhana.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">remotion-to-hyperframes</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Remotion scenes ko HyperFrames format mein badalna.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">website-to-hyperframes</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Website screenshots/UI ko animated promo video banana.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">media-use</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Photos, B-rolls aur screenshots ko sahi time par video mein lagana.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">reverse-any-video</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Kisi bhi viral Reel ko dekh ke uska exact style recipe nikalna.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">slideshow</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Multiple photos se smooth dynamic reel banana.</div></div>
+          <div class="skill-card" data-cat="hyperframes"><div class="skill-top"><span class="skill-name">style-sampling</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Reference photo se exact colors aur font style copy karna.</div></div>
+
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">claude-video-effects</span><span class="skill-src">Vibha</span></div><div class="skill-desc">56 effects: behind-your-head text, orbit, spotlight, glass graph, face tracking.</div></div>
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">herk-edit-kit</span><span class="skill-src">Nate Herk</span></div><div class="skill-desc">406 motion cards aur style templates ka master library bundle.</div></div>
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">style-library</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">406 cards mein se sahi motion card choose aur edit karna.</div></div>
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">manim-video</span><span class="skill-src">video-use</span></div><div class="skill-desc">Clean animated charts, lines aur explainer visuals.</div></div>
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">gsap</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Pro web-animation timing aur stagger effects.</div></div>
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">figma</span><span class="skill-src">heygen-com</span></div><div class="skill-desc">Figma design se direct video elements banana.</div></div>
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">make-a-video</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Idea ya script se complete animated video banana.</div></div>
+          <div class="skill-card" data-cat="effects"><div class="skill-top"><span class="skill-name">motion-showreel</span><span class="skill-src">herk-edit-kit</span></div><div class="skill-desc">Portfolio aur agency demo reels assemble karna.</div></div>
+        </div>
+      </section>
+
+      <!-- 09: TEAM PLAYBOOK & CHECKLIST -->
+      <section class="section" id="team-qa">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="sec-badge">09</span>
+            <h3>Dono Dost Milke Team Kaise Chalayein + Export Checklist</h3>
+          </div>
+          <button class="filter-btn" onclick="resetChecklist()">Reset Checklist</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <h4>2-Dost Agency Team Model</h4>
+            <ul>
+              <li><strong>Tumhara Role (Creative &amp; Tech Lead):</strong> New styles &amp; reference reels test karna, <code class="inline">STYLE_GUIDE.md</code> upgrade karna, aur tough/multi-clip projects handle karna.</li>
+              <li><strong>Friend ka Role (Production &amp; Client Delivery):</strong> Client ki raw videos <code class="inline">sources/</code> mein daalna, Master Prompt chalana, final video shuru se end tak sun ke verify karna, aur Instagram SEO caption ke saath deliver karna.</li>
+              <li><strong>Same Quality Guarantee:</strong> Dono same <code class="inline">STYLE_GUIDE.md</code> aur same 35 skills use karoge, toh dono ke edits bilkul ek top-level studio ke lagenge!</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Friend ko Bhejne ka Tarika</h4>
+            <ol>
+              <li>Desktop par is <code class="inline">AI_Video_Editor_Blueprint_Kit</code> folder par Right-Click karo.</li>
+              <li><strong>Compress to ZIP file</strong> par click karo.</li>
+              <li>Wo ZIP file WhatsApp / Google Drive / Telegram se friend ko bhej do.</li>
+              <li>Friend ZIP extract kare aur <code class="inline">index.html</code> double-click kare — saari photos, copy buttons aur Hinglish steps bina internet ke khul jayenge!</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+          <span id="progText" style="font-family:var(--font-mono);font-size:13px;color:var(--gold);">0 / 8</span>
+        </div>
+
+        <div class="checklist" id="checklist">
+          <label class="chk-item"><input type="checkbox" data-id="q1" onchange="updateChecklist()" /><span><code class="inline">Desktop\AI Editor</code> folder bana liya (andar <code class="inline">sources</code> aur <code class="inline">output</code>).</span></label>
+          <label class="chk-item"><input type="checkbox" data-id="q2" onchange="updateChecklist()" /><span>Antigravity mein <code class="inline">Open Folder</code> se <code class="inline">AI Editor</code> select kar liya.</span></label>
+          <label class="chk-item"><input type="checkbox" data-id="q3" onchange="updateChecklist()" /><span>6 GitHub skills install kar liye aur verify ho gaye.</span></label>
+          <label class="chk-item"><input type="checkbox" data-id="q4" onchange="updateChecklist()" /><span>Original raw clips safely <code class="inline">sources/</code> mein rakhi hain (untouched).</span></label>
+          <label class="chk-item"><input type="checkbox" data-id="q5" onchange="updateChecklist()" /><span>Saare fumbles aur awkward gaps smoothly cut hue hain (natural pauses safe).</span></label>
+          <label class="chk-item"><input type="checkbox" data-id="q6" onchange="updateChecklist()" /><span>Face, charts aur captions Instagram Safe Zones ke andar hain.</span></label>
+          <label class="chk-item"><input type="checkbox" data-id="q7" onchange="updateChecklist()" /><span>Final video poori shuru se end tak play karke audio-caption sync check kiya.</span></label>
+          <label class="chk-item"><input type="checkbox" data-id="q8" onchange="updateChecklist()" /><span>Final MP4 video cleanly <code class="inline">output/</code> folder mein ready hai!</span></label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Zoomed Visual Board" />
+  </div>
+
+  <script>
+    let currentCat = 'all';
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.filter-row .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterSkills();
+    }
+
+    function filterSkills() {
+      const q = (document.getElementById('skillSearch').value || '').trim().toLowerCase();
+      document.querySelectorAll('.skill-card').forEach(card => {
+        const cat = card.getAttribute('data-cat');
+        const txt = card.textContent.toLowerCase();
+        const catOk = currentCat === 'all' || cat === currentCat;
+        const qOk = !q || txt.includes(q);
+        card.classList.toggle('hidden', !(catOk && qOk));
+      });
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrap').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    }
+
+    const KEY = 'ai_editor_beginner_qa_v2';
+    function loadChecklist() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+      document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+        cb.checked = !!saved[cb.dataset.id];
+      });
+      updateChecklist(false);
+    }
+
+    function updateChecklist(save = true) {
+      const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+      let done = 0;
+      const state = {};
+      boxes.forEach(cb => {
+        cb.closest('.chk-item').classList.toggle('done', cb.checked);
+        if (cb.checked) done++;
+        state[cb.dataset.id] = cb.checked;
+      });
+      if (save) {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+      }
+      document.getElementById('progText').innerText = `${done} / ${boxes.length}`;
+      document.getElementById('progFill').style.width = `${Math.round((done / boxes.length) * 100)}%`;
+    }
+
+    function resetChecklist() {
+      document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => cb.checked = false);
+      updateChecklist(true);
+    }
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('#navList a');
+    window.addEventListener('scroll', () => {
+      let cur = 'view-board';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 140) cur = sec.id;
+      });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }, { passive: true });
+
+    loadChecklist();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+Act as my AI Video Editor inside this workspace. Preserve all original source files in `sources/` untouched and save the finished export inside `output/`.
+
+1. Review & Transcribe First
+- Watch/listen to every clip in `sources/` and generate word-level transcripts (preserving Hinglish / Hindi-English switching, technical terms, and exact numbers).
+- Review any supplied screenshots/B-roll/assets and read my `STYLE_GUIDE.md` before building the timeline.
+
+2. Smooth Out Fumbles (Highest Priority)
+- When I stumble, restart a sentence, and deliver a clean take, keep the clean take — AND check whether the first attempt contained a detail missing from the second.
+- Shorten awkward mid-sentence pauses with natural breathing room (`150-350ms` breaths where needed) using short audio fades so there are no clicks or jarring room-tone jumps.
+- Preserve dramatic/emphasis pauses intentionally. Never apply a single blind silence threshold across the entire video.
+- Never synthesize or alter my meaning. Preserve authentic Hinglish wording.
+
+3. Visuals, Framing & Subtitles
+- Pre-normalize raw VFR/HEVC/B-frame clips to 30fps CFR All-I (`-fps_mode cfr -r 30 -g 1 -bf 0`) before Remotion rendering so frame seeking never crashes.
+- Respect Instagram Reels 9:16 safe zones (`top: 220`, `bottom: 420`, `left: 60`, `right: 140`) and keep my face, charts, and captions completely clear of UI overlays.
+- Use background-free 2-5 word Hinglish captions synchronized AFTER all timeline cuts, highlighting only key metrics/wins (`#34D399`), emphasis (`#FFE84D`), and warnings (`#FF6B6B`).
+- Layer subtle tactile SFX and ducked vocal-free BGM cleanly without masking soft words.
+
+4. Render, Audio Master & Playthrough Verification
+- Render in safe chunks (`~500 frames`, `--concurrency=1 --timeout=180000`) if long, concatenate, and run two-pass `loudnorm` (`-14.0 LUFS`, peak `<= -1.5 dBTP`).
+- Export H.264 + AAC 48kHz MP4 matching source aspect ratio (`1080x1920` for vertical Reels, `1920x1080` for horizontal YouTube) to `output/Final_Render_1080p.mp4`.
+- Mandatory Final QA: Run `ffprobe`, audio/video QA checks, AND inspect/play back the actual rendered export segments to verify every cut, transition, and subtitle sync before reporting completion.

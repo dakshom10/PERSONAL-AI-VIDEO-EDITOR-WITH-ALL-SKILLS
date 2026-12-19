@@ -1,0 +1,80 @@
+# Professional Video Editing & Final Video Generation
+
+I have uploaded my raw talking-head video along with several photos and visual assets that I want you to use in the final video.
+
+
+
+Your task is to act as a professional video editor and create a complete, high-quality, engaging video using my uploaded raw footage and provided assets.
+
+### 1. Analyze My Raw Footage
+
+- Watch and analyze the entire raw video.
+- Understand the context, topic, script, and flow of my speech.
+- Preserve my original message and the intended meaning.
+- Remove unnecessary pauses, awkward silence, mistakes, repetitions, and irrelevant portions.
+- Maintain a natural speaking flow. Do not make the cuts feel abrupt.
+
+### 2. Use My Uploaded Photos and Assets
+
+- Use the photos and visual assets I have uploaded.
+- Insert them at the most relevant moments according to what I am discussing.
+- Make sure every image supports the context of the video.
+- Use smooth transitions, appropriate animations, zoom effects, and motion graphics where suitable.
+- Do not add random or irrelevant visuals.
+
+### 3. Professional Editing
+
+Edit the video to make it look like a professionally produced YouTube video.
+
+
+
+Include:
+
+- Clean and smooth cuts.
+- Dynamic zoom-in and zoom-out effects where appropriate.
+- Professional transitions.
+- Relevant B-roll footage and supporting visuals.
+- Animated text and important keyword highlights.
+- Professional subtitles with accurate synchronization.
+- Background music that matches the mood without overpowering my voice.
+- Sound effects wherever they improve the viewing experience.
+- Color correction and consistent color grading.
+- Audio enhancement, noise reduction, and clear voice quality.
+
+### 4. Make It Engaging
+
+- Maintain the viewer's attention throughout the video.
+- Avoid unnecessarily long static shots.
+- Use visual storytelling to explain important points.
+- Highlight important statements and key moments.
+- Keep the editing modern, clean, professional, and engaging.
+- Do not overuse transitions, animations, or effects.
+
+### 5. Important Instructions
+
+- My original voice and personality must remain authentic.
+- Do not change the meaning of anything I say.
+- Do not invent dialogue or add misleading information.
+- Use my uploaded photos wherever relevant.
+- Maintain consistency in fonts, colors, graphics, and editing style.
+- Prioritize quality over excessive effects.
+
+### 6. Final Video Generation
+
+I do not just want an editing plan, transcript, timestamp list, or suggestions.
+
+
+
+**I want you to actually edit and generate the final video.**
+
+
+
+Export the completed video in high quality, preferably 1080p (1920×1080), with clear audio and properly synchronized subtitles.
+
+
+
+If any essential asset is missing, ask me before proceeding. Otherwise, use your professional judgment to complete the entire editing process.
+
+
+
+**Final Goal:** Deliver a polished, visually appealing, professional YouTube video that looks engaging, keeps viewers interested, and is ready to publish.
